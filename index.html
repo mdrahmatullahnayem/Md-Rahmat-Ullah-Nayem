@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>দুমকি হুজুর – মোঃ রহমত উল্লাহ নাঈম</title>
-<meta name="theme-color" content="#065f46"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#065f46">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--p:#065f46;--a:#d4a53a;--r:20px;--bg:#f6f5f0;--cd:#fff;--tx:#1c1f1d;--mu:#6b716d;--bd:#e7e5dc;--sh:0 8px 30px rgba(6,40,30,.08);--f:'Noto Sans Bengali';color-scheme:light}
@@ -22,7 +25,7 @@ header .w{display:flex;align-items:center;justify-content:space-between;gap:10px
 .hr{display:flex;align-items:center;gap:10px;font-size:12px;text-align:right}
 .ib{width:38px;height:38px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:16px;cursor:pointer}
 
-/* ── LIVE CARD (YouTube / any link + TV news ticker) ── */
+/* ── LIVE CARD (video + TV news ticker) ── */
 #nt{padding:12px 0 0}
 #nt:empty{display:none}
 .livecard{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;border-left:5px solid var(--a)}
@@ -32,9 +35,10 @@ header .w{display:flex;align-items:center;justify-content:space-between;gap:10px
 .lv-head b{font-size:13px;letter-spacing:.04em}
 .lv-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92;font-size:12px}
 .lv-ext{color:#ffe29a;text-decoration:none;font-weight:700;font-size:11.5px;flex:none}
-.lv-snd{width:30px;height:30px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:14px;cursor:pointer;flex:none}
-.lv-frame{position:relative;aspect-ratio:16/9;background:#000}
-.lv-frame iframe,.lv-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+.lv-btn{width:30px;height:30px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:14px;cursor:pointer;flex:none;display:grid;place-items:center}
+.lv-btn:active{background:#ffffff44}
+.lv-frame{position:relative;aspect-ratio:16/9;background:#000;max-height:65vh}
+.lv-frame iframe,.lv-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .lv-ticker{display:flex;align-items:stretch;background:color-mix(in srgb,var(--a) 14%,var(--cd));border-top:1px solid var(--bd);min-height:38px}
 .lv-lbl{flex:none;display:flex;align-items:center;background:var(--a);color:#1b1b1b;font-weight:800;font-size:11.5px;padding:0 11px;letter-spacing:.06em}
 .tv-box{flex:1;min-width:0;overflow:hidden;position:relative;height:2.5em;display:flex;align-items:center;padding:0 10px}
@@ -48,7 +52,7 @@ header .w{display:flex;align-items:center;justify-content:space-between;gap:10px
 :root[data-t=dark] .lv-ticker .dots i{background:#fff3}
 :root[data-t=dark] .lv-ticker .dots i.on{background:var(--a)}
 
-/* ── CLASS STATUS HORIZONTAL TICKER ── */
+/* ── CLASS STATUS TICKER ── */
 .ticker{margin-top:12px;display:flex;align-items:stretch;background:var(--cd);border:1px solid var(--bd);border-left:4px solid var(--p);border-radius:14px;box-shadow:var(--sh);overflow:hidden;position:relative}
 .tk-lbl{flex:none;background:var(--p);color:#fff;font-weight:800;font-size:12px;padding:0 13px;display:flex;align-items:center;gap:4px;white-space:nowrap}
 .tk-view{flex:1;min-width:0;overflow:hidden;position:relative;display:flex;align-items:center;padding:11px 0}
@@ -67,7 +71,6 @@ header .w{display:flex;align-items:center;justify-content:space-between;gap:10px
 .c h3{font-size:13px;color:var(--mu);margin-bottom:6px}
 .big{font-size:26px;font-weight:800;color:var(--p)}
 :root[data-t=dark] .big{color:var(--a)}
-.bar{height:6px;background:var(--bd);border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p);width:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chip{font-size:11.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--bg)}
 .chip.on{background:var(--p);color:#fff;border-color:var(--p)}
@@ -87,6 +90,7 @@ h2{font-size:17px;color:var(--p);margin-bottom:10px}:root[data-t=dark] h2{color:
 .lk i{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-style:normal;font-size:20px;flex:none}
 .gs{display:flex;gap:8px;margin-top:12px}
 input,select,textarea{font:14px var(--f);color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;width:100%}
+textarea{resize:vertical;line-height:1.5}
 .bt{border:0;border-radius:99px;padding:10px 20px;font:700 13px var(--f);background:var(--p);color:#fff;cursor:pointer}
 .bt.s{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}.bt.d{background:#b3261e}
 footer{text-align:center;padding:30px 0 40px;color:var(--mu);font-size:12px}
@@ -103,8 +107,9 @@ footer .bt{margin:6px 4px}
 .lg{max-width:380px;margin:12vh auto;padding:24px}.lg input{margin:6px 0}
 .er{color:#b3261e;font-size:13px;min-height:20px}
 .sg{background:color-mix(in srgb,var(--a) 20%,var(--cd));border:1px solid var(--a);padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:8px}
-.sb{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--cd);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;flex-wrap:wrap}.bt:disabled{opacity:.4}#ts{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:99px;z-index:99;opacity:0;pointer-events:none;transition:.3s;font-size:13px}#ts.on{opacity:1}
-@media(max-width:820px){.hero,.g2{grid-template-columns:1fr}.hr .tm{display:none}.big{font-size:23px}}
+.sb{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--cd);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;flex-wrap:wrap}.bt:disabled{opacity:.4}
+#ts{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:99px;z-index:99;opacity:0;pointer-events:none;transition:.3s;font-size:13px}#ts.on{opacity:1}
+@media(max-width:820px){.hero,.g2{grid-template-columns:1fr}.hr .tm{display:none}.big{font-size:23px}.lv-frame{max-height:none}}
 </style>
 </head>
 <body>
@@ -112,9 +117,6 @@ footer .bt{margin:6px 4px}
 <div id="nt"></div>
 <main class="w">
 
-<!-- 📺 LIVE CARD (YouTube + TV news ticker) is rendered into #nt above -->
-
-<!-- 📚 CLASS STATUS HORIZONTAL TICKER -->
 <div class="ticker" aria-label="ক্লাসের সর্বশেষ অবস্থা">
 <div class="tk-lbl">📚 ক্লাস</div>
 <div class="tk-view"><div class="tk-inner"><span class="tk-seg" id="tkSeg1"><span id="nc"></span> <span id="ncc"></span></span><span class="tk-seg" id="tkSeg2" aria-hidden="true"></span></div></div>
@@ -158,6 +160,7 @@ links:[{i:'💬',t:'WhatsApp',s:'01760-989152',u:'https://wa.me/8801760989152'},
 notices:[],loans:[]};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let D=clone(DEF);try{Object.assign(D,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}if(!D.meta.photo&&!D.meta.noPhoto)D.meta.photo=DEF.meta.photo;
+if(!D.live)D.live=clone(DEF.live);
 const J=JSON.stringify,save=()=>{try{localStorage.setItem(K,J(D));return true}catch(e){return false}};try{navigator.storage?.persist?.()}catch(e){}
 const bn=n=>Number(n).toLocaleString('bn-BD',{useGrouping:false});
 const m=t=>{const[a,b]=t.split(':');return +a*60+ +b};
@@ -178,39 +181,42 @@ function ytId(u){
   if(!u)return'';
   u=String(u).trim();
   if(/^[A-Za-z0-9_-]{11}$/.test(u))return u;
-  const m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
-  return m?m[1]:'';
+  const mm=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+  return mm?mm[1]:'';
 }
+function isMp4(u){return /\.(mp4|webm|ogv|ogg)(\?|#|$)/i.test(u||'')}
+function isHttp(u){return /^https?:\/\//i.test(u||'')}
 function liveEmbed(u){
   const yid=ytId(u);
-  if(yid)return `<iframe id="ytIf" src="https://www.youtube.com/embed/${yid}?autoplay=1&mute=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  if(/\.(mp4|webm|ogv|ogg)(\?|#|$)/i.test(u))return `<video id="ytVid" src="${esc(u)}" autoplay muted loop playsinline controls></video>`;
-  return `<iframe id="ytIf" src="${esc(u)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  if(yid)return `<iframe id="ytIf" title="লাইভ ভিডিও" src="https://www.youtube.com/embed/${yid}?autoplay=1&mute=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  if(isMp4(u))return `<video id="ytVid" src="${esc(u)}" autoplay muted loop playsinline controls></video>`;
+  return `<iframe id="ytIf" title="লাইভ ভিডিও" src="${esc(u)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 }
-function ytSnd(btn){
-  const f=$('#ytIf'),v=$('#ytVid');
-  if(v){v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});btn.textContent=v.muted?'🔇':'🔊';return}
-  if(!f)return;
-  const muted=/[?&]mute=1/.test(f.src);
-  f.src=f.src.replace(/mute=[01]/,'mute='+(muted?0:1));
-  btn.textContent=muted?'🔊':'🔇';
-}
+function ytSnd(btn){const v=$('#ytVid');if(!v)return;v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});btn.textContent=v.muted?'🔇':'🔊'}
+function liveReload(){builtKey=null;notice()}
 
 let builtKey=null;
 function notice(){
   const sg=[...D.notices.map(n=>({i:'📢',h:'নোটিশ',t:n.t})),...sugg()];
   const b=$('#nt');
   const u=(D.live&&D.live.u)||'';
+  const cap=(D.live&&D.live.cap)||'';
   const yid=ytId(u);
-  const canSnd=!!yid||/\.(mp4|webm|ogv|ogg)(\?|#|$)/i.test(u);
-  const key=(yid||u)+'|'+((D.live&&D.live.cap)||'');
-  if(!sg.length&&!key){b.innerHTML='';builtKey=null;return}
+  const canSnd=isMp4(u);
+  const key=u+'|'+cap;
+  if(!sg.length&&!u){b.innerHTML='';builtKey=null;return}
   const k=sg.length?ni%sg.length:0;
-  const x=sg[k]||{i:'📺',h:'লাইভ',t:(D.live&&D.live.cap)||'লাইভ সম্প্রচার চালু আছে'};
+  const x=sg[k]||{i:'📺',h:'লাইভ',t:cap||'লাইভ সম্প্রচার চালু আছে'};
   if(builtKey!==key){
     b.innerHTML=`<div class="w"><div class="livecard">
-      <div class="lv-head"><span class="lv-dot"></span><b>লাইভ</b><span class="lv-title">${esc((D.live&&D.live.cap)||'')}</span>${key?`<a class="lv-ext" href="${esc(u)}" target="_blank" rel="noopener">লিংক ↗</a>${canSnd?'<button class="lv-snd" onclick="ytSnd(this)" aria-label="সাউন্ড">🔇</button>':''}`:''}</div>
-      ${key?`<div class="lv-frame" id="lvFrame">${liveEmbed(u)}</div>`:''}
+      <div class="lv-head">
+        ${u?'<span class="lv-dot"></span><b>লাইভ</b>':'<b style="opacity:.85">📢 বিজ্ঞপ্তি</b>'}
+        <span class="lv-title">${esc(cap)}</span>
+        ${u?`<a class="lv-ext" href="${esc(u)}" target="_blank" rel="noopener" title="পুরো স্ক্রিনে দেখুন">লিংক ↗</a>`:''}
+        ${canSnd?'<button class="lv-btn" onclick="ytSnd(this)" aria-label="সাউন্ড">🔇</button>':''}
+        ${u?'<button class="lv-btn" onclick="liveReload()" aria-label="রিফ্রেশ" title="ভিডিও রিলোড">🔄</button>':''}
+      </div>
+      ${u?`<div class="lv-frame" id="lvFrame">${liveEmbed(u)}</div>`:''}
       <div class="lv-ticker"><span class="lv-lbl">সংবাদ</span><div class="tv-box" id="tvBox"></div><div class="dots" id="nvDots"></div></div>
     </div></div>`;
     builtKey=key;
@@ -219,10 +225,8 @@ function notice(){
   if(tv)tv.innerHTML=`<span class="tv-line">${esc(x.t)}${x.ts?`<span class="tkcd" data-ts="${x.ts}"></span>`:''}</span>`;
   const dots=$('#nvDots');
   if(dots)dots.innerHTML=sg.map((_,j)=>`<i class="${j==k?'on':''}" onclick="ni=${j};notice()"></i>`).join('');
-  cdn();
 }
 
-function cdn(){document.querySelectorAll('.cdn').forEach(e=>{const s=Math.max(0,Math.floor((+e.dataset.ts-Date.now())/1e3));e.innerHTML=[['দিন',Math.floor(s/86400)],['ঘণ্টা',Math.floor(s%86400/3600)],['মিনিট',Math.floor(s%3600/60)],['সেকেন্ড',s%60]].map(([l,v])=>`<span>${bn(v)}<em>${l}</em></span>`).join('')})}
 function theme(){const t=D.theme,r=document.documentElement;r.style.setProperty('--p',t.p);r.style.setProperty('--a',t.a);r.style.setProperty('--r',t.r+'px');r.style.setProperty('--f',"'"+t.font+"'");
 const dk=t.mode=='dark'||(t.mode=='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.t=dk?'dark':'light';$('#th').textContent=dk?'☀️':'🌙'}
 
@@ -269,7 +273,7 @@ document.querySelectorAll('.tkcd').forEach(e=>{const t=+e.dataset.ts-Date.now();
 const s1=$('#tkSeg1'),s2=$('#tkSeg2');if(s1&&s2)s2.textContent=s1.textContent}
 
 function all(){theme();shell();page()}
-setInterval(()=>{tick();cdn()},1000);setInterval(()=>{qi++;quote();ni++;notice()},5000);
+setInterval(()=>{tick()},1000);setInterval(()=>{qi++;quote();ni++;notice()},5000);
 $('#th').onclick=()=>{D.theme.mode=document.documentElement.dataset.t=='dark'?'light':'dark';save();theme()};
 
 /* Install */
@@ -277,7 +281,7 @@ let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e})
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('#ins').onclick=()=>{if(dp){dp.prompt();dp=null;return}
 const bad=!/^https?:$/.test(location.protocol);
-modal('<h2>📲 অ্যাপ ইন্সটল</h2>'+(bad?'<div class="sg">⚠️ আপনি পেজটি ফাইল হিসেবে (content:// / file://) খুলেছেন – এভাবে ইন্সটল হয় না। হোস্ট করা https:// লিংকে Chrome-এ খুলুন।</div>':'')+'<p style="font-size:14px">Android (Chrome): ⋮ মেনু → <b>Add to Home screen</b> / <b>Install app</b><br><br>iPhone (Safari): Share ⬆️ → <b>Add to Home Screen</b><br><br>ডেস্কটপ Chrome/Edge: ঠিকানা বারের ডানে ইন্সটল আইকন।<br><br><small>পূর্ণাঙ্গ অফলাইন অ্যাপ হিসেবে ইন্সটলের জন্য সাথের "অ্যাপ প্যাকেজ" Netlify/GitHub Pages-এ আপলোড করুন।</small></p>')};
+modal('<h2>📲 অ্যাপ ইন্সটল</h2>'+(bad?'<div class="sg">⚠️ আপনি পেজটি ফাইল হিসেবে (content:// / file://) খুলেছেন – এভাবে ইন্সটল হয় না। হোস্ট করা https:// লিংকে Chrome-এ খুলুন।</div>':'')+'<p style="font-size:14px">Android (Chrome): ⋮ মেনু → <b>Add to Home screen</b> / <b>Install app</b><br><br>iPhone (Safari): Share ⬆️ → <b>Add to Home Screen</b><br><br>ডেস্কটপ Chrome/Edge: ঠিকানা বারের ডানে ইন্সটল আইকন।</p>')};
 function modal(h){const o=$('#ov');o.innerHTML='<div class="lg c">'+h+'<br><button class="bt s" onclick="$(\'#ov\').classList.remove(\'on\')">বন্ধ করুন</button></div>';o.classList.add('on')}
 
 /* Vault */
@@ -287,23 +291,40 @@ function login(){modal(`<h2>🔐 Vault</h2><input id="le" type="email" placehold
 function doLogin(){if(Date.now()<lock){$('#ler').textContent='কিছুক্ষণ পরে চেষ্টা করুন';return}
 if($('#le').value.trim().toLowerCase()==EM&&$('#lp').value==PW){A.ok=true;fail=0;adm()}else{if(++fail>=5){lock=Date.now()+30000;fail=0}$('#ler').textContent='ইমেইল বা পাসওয়ার্ড ভুল'}}
 const L={profile:[['k','শিরোনাম'],['v','মান']],edu:[['t','বিবরণ']],periods:[['s','শুরু','time'],['e','শেষ','time']],routine:[['day','Day (English)'],['bn','বার'],['p','ঘণ্টাগুলো | দিয়ে আলাদা (× = ছুটি)']],namaz:[['n','নাম'],['s','শুরু','time'],['e','শেষ','time']],exams:[['d','তারিখ','date'],['tm','সময়','time'],['code','কোড'],['sub','বিষয়']],quotes:[['ar','আরবি'],['bn','অনুবাদ'],['ref','সূত্র']],links:[['i','আইকন'],['t','নাম'],['s','বিবরণ'],['u','লিংক (https:// / tel: / mailto:)']],notices:[['t','নোটিশ লিখুন']],loans:[['d','তারিখ','date'],['desc','বিবরণ'],['db','ঋণ ৳','number'],['cr','পরিশোধ ৳','number'],['nt','মন্তব্য']],sections:[['t','ট্যাবের নাম'],['show','দেখাবে','chk']]};
-const O={meta:[['name','নাম (বাংলা)'],['en','নাম (ইংরেজি)'],['tag','উপাধি'],['since','Since'],['birth','জন্ম তারিখ ও সময়','datetime-local'],['blood','রক্তের গ্রুপ'],['sunrise','সূর্যোদয়','time'],['sunset','সূর্যাস্ত','time'],['hoff','হিজরি তারিখ সমন্বয় (দিন: -1, 0, +1)','number']],
-live:[['u','লাইভ ভিডিও লিংক (YouTube watch?v= / /live/ / .mp4)'],['cap','ক্যাপশন / শিরোনাম']],
+const O={
+meta:[['name','নাম (বাংলা)'],['en','নাম (ইংরেজি)'],['tag','উপাধি'],['since','Since'],['birth','জন্ম তারিখ ও সময়','datetime-local'],['blood','রক্তের গ্রুপ'],['sunrise','সূর্যোদয়','time'],['sunset','সূর্যাস্ত','time'],['hoff','হিজরি তারিখ সমন্বয় (দিন: -1, 0, +1)','number']],
+live:[['u','লাইভ ভিডিও লিংক','url'],['cap','ক্যাপশন / শিরোনাম']],
 theme:[['p','মূল রং','color'],['a','অ্যাকসেন্ট রং','color'],['font','ফন্ট','sel:Noto Sans Bengali,Hind Siliguri,Noto Serif Bengali'],['r','কার্ড কোণ (px)','range'],['mode','মোড','sel:auto,light,dark']]};
 const TN={meta:'প্রোফাইল',live:'লাইভ ভিডিও',theme:'ডিজাইন',sections:'ট্যাব',profile:'তথ্য',edu:'শিক্ষা',periods:'ঘণ্টার সময়',routine:'রুটিন',namaz:'নামাজ',exams:'পরীক্ষা',quotes:'বাণী',links:'যোগাযোগ',notices:'নোটিশ',loans:'লোন হিসাব',data:'ব্যাকআপ'};
-function inp(f,v,pre){const[k,l,t='text']=f;if(t=='chk')return `<div><label>${l}</label><input type="checkbox" ${v?'checked':''} style="width:auto" onchange="${pre}this.checked)"></div>`;
+function inp(f,v,pre){const[k,l,t='text']=f;
+if(t=='chk')return `<div><label>${l}</label><input type="checkbox" ${v?'checked':''} style="width:auto" onchange="${pre}this.checked)"></div>`;
 if(t.startsWith('sel:'))return `<div><label>${l}</label><select onchange="${pre}this.value)">${t.slice(4).split(',').map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select></div>`;
-return `<div><label>${l}</label><input type="${t}" value="${esc(v)}" oninput="${pre}this.value)" ${t=='color'?'style="height:40px;padding:3px"':''}></div>`}
+if(t=='url')return `<div style="grid-column:1/-1"><label>${l}</label><textarea rows="3" placeholder="https://www.youtube.com/live/... অথবা https://.../video.mp4" oninput="${pre}this.value)" style="font-size:12.5px;word-break:break-all">${esc(v||'')}</textarea></div>`;
+return `<div><label>${l}</label><input type="${t}" value="${esc(v||'')}" oninput="${pre}this.value)" ${t=='color'?'style="height:40px;padding:3px"':''}></div>`}
+function liveHint(u){
+  const hint=$('#liveHint');if(!hint)return;
+  if(!u){hint.textContent='⚠️ লিংক খালি — ভিডিও দেখাবে না, শুধু নিউজ টিকার চলবে।';hint.style.background='';return}
+  const yid=ytId(u);
+  if(yid){hint.innerHTML='✅ YouTube ভিডিও শনাক্ত হয়েছে — <b>'+esc(yid)+'</b>';hint.style.background='';return}
+  if(isMp4(u)){hint.textContent='✅ সরাসরি ভিডিও ফাইল (.mp4/.webm) শনাক্ত হয়েছে';hint.style.background='';return}
+  if(isHttp(u)){hint.textContent='⚠️ YouTube বা .mp4 লিংক নয় — এমবেড ফ্রেম হিসেবে লোড হবে (কিছু সাইট ব্লক করতে পারে)।';hint.style.background='#fff3cd';return}
+  hint.textContent='❌ লিংক https:// দিয়ে শুরু হতে হবে।';hint.style.background='#f8d7da';
+}
 function adm(){if(!W){W=clone(D);H=[J(W)];HI=0;dirty=false}const o=$('#ov'),k=A.tab;let b='';
-if(O[k]){b=`<div class="c" style="display:grid;gap:10px">`+O[k].map(f=>inp(f,W[k]?.[f[0]],`ob('${k}','${f[0]}',`)).join('')+(k=='meta'?`<div><label>প্রোফাইল ছবি</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">${W.meta.photo?'<img src="'+W.meta.photo+'" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--a)">':''}<label class="bt s" style="cursor:pointer">🖼️ গ্যালারি<input type="file" accept="image/*" hidden onchange="ph(this)"></label><label class="bt s" style="cursor:pointer">📷 ক্যামেরা<input type="file" accept="image/*" capture="user" hidden onchange="ph(this)"></label></div> ${W.meta.photo?'<button class="bt s" onclick="W.meta.photo=\'\';W.meta.noPhoto=1;chg(1)">ছবি মুছুন</button>':''}</div>`:'')+`</div>`;
-if(k=='live')b+='<div class="sg">💡 YouTube ভিডিও/লাইভ লিংক (watch?v=…, youtu.be/…, youtube.com/live/…) অথবা সরাসরি ভিডিও ফাইল (.mp4) লিংক দিন। সংরক্ষণের পর সাথে সাথে লাইভ প্লে শুরু হবে — লিংক যেকোনো সময় বদলাতে পারবেন।</div>'}
+if(O[k]){
+  b=`<div class="c" style="display:grid;gap:10px">`+O[k].map(f=>inp(f,W[k]?.[f[0]],`ob('${k}','${f[0]}',`)).join('');
+  if(k=='live')b+='<div class="sg" id="liveHint"></div>';
+  if(k=='meta')b+=`<div><label>প্রোফাইল ছবি</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">${W.meta.photo?'<img src="'+W.meta.photo+'" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--a)">':''}<label class="bt s" style="cursor:pointer">🖼️ গ্যালারি<input type="file" accept="image/*" hidden onchange="ph(this)"></label><label class="bt s" style="cursor:pointer">📷 ক্যামেরা<input type="file" accept="image/*" capture="user" hidden onchange="ph(this)"></label></div> ${W.meta.photo?'<button class="bt s" onclick="W.meta.photo=\'\';W.meta.noPhoto=1;chg(1)">ছবি মুছুন</button>':''}</div>`;
+  b+='</div>';
+}
 else if(k=='data'){b=`<div class="c"><p style="font-size:13px;margin-bottom:8px">নিচের কোডটি কপি করে সংরক্ষণ করুন; অন্য ডিভাইসে পেস্ট করে "ইমপোর্ট" দিলে সব তথ্য ফিরে আসবে।</p><textarea id="bk" rows="8">${esc(JSON.stringify(D))}</textarea><br><br><button class="bt" onclick="imp()">ইমপোর্ট</button> <button class="bt d" onclick="rs(this)">সব রিসেট</button><div class="er" id="bm">${A.msg}</div></div>`+bkh()}
-else{const fl=L[k],li=W[k],ro=k=='sections';
-if(k=='loans'){const d=li.reduce((a,x)=>a+(+x.db||0),0),c=li.reduce((a,x)=>a+(+x.cr||0),0);b+=`<div class="c" style="margin-bottom:10px"><b>মোট ঋণ ${bn(d)}৳ • পরিশোধ ${bn(c)}৳ • বাকি ${bn(d-c)}৳</b><br><a href="https://1drv.ms/x/c/1f34f578bf5dafd3/IQCl35OsmKbwR7ttenzULYkDAaA5yQearZHeuD--11GpK-k?e=hsIQ1h" target="_blank" style="font-size:12px">OneDrive শিট খুলুন ↗</a></div>`}
+else{const fl=L[k],li=W[k];
+if(k=='loans'){const d=li.reduce((a,x)=>a+(+x.db||0),0),c=li.reduce((a,x)=>a+(+x.cr||0),0);b+=`<div class="c" style="margin-bottom:10px"><b>মোট ঋণ ${bn(d)}৳ • পরিশোধ ${bn(c)}৳ • বাকি ${bn(d-c)}৳</b></div>`}
 if(k=='notices'){b+=sugg().map(s=>`<div class="sg">💡 সাজেশন: ${esc(s.h+': '+s.t)}</div>`).join('')}
 b+=li.map((x,i)=>{const obj=typeof x=='object';return `<div class="rw"><div class="f">${fl.map(f=>inp(f,obj?x[f[0]]:x,`ed('${k}',${i},'${f[0]}',`)).join('')}</div><div class="rb"><button onclick="mv('${k}',${i},-1)">↑</button><button onclick="mv('${k}',${i},1)">↓</button>${k=='sections'?'':`<button onclick="rm('${k}',${i})">✕</button>`}</div></div>`}).join('');
 if(k!='sections')b+=`<button class="bt" onclick="ad('${k}')">＋ নতুন যোগ করুন</button>`}
-o.innerHTML=`<div class="ah"><b>🔐 Vault</b><div><button class="bt s" onclick="lo()">লগআউট</button> <button class="bt" onclick="closeA()">সাইট দেখুন</button></div></div><div class="at">${Object.keys(TN).map(t=>`<button class="bt ${t==k?'':'s'}" onclick="A.tab='${t}';adm()">${TN[t]}</button>`).join('')}</div><div class="w" style="padding-bottom:120px">${A.warn?'<div class="sg">⚠️ অসংরক্ষিত পরিবর্তন আছে! সংরক্ষণ চাপুন, নইলে আবার "সাইট দেখুন" চাপলে বাতিল হবে।</div>':''}${b}</div><div id="sb" class="sb"></div>`;o.classList.add('on');bar()}
+o.innerHTML=`<div class="ah"><b>🔐 Vault</b><div><button class="bt s" onclick="lo()">লগআউট</button> <button class="bt" onclick="closeA()">সাইট দেখুন</button></div></div><div class="at">${Object.keys(TN).map(t=>`<button class="bt ${t==k?'':'s'}" onclick="A.tab='${t}';adm()">${TN[t]}</button>`).join('')}</div><div class="w" style="padding-bottom:120px">${A.warn?'<div class="sg">⚠️ অসংরক্ষিত পরিবর্তন আছে! সংরক্ষণ চাপুন।</div>':''}${b}</div><div id="sb" class="sb"></div>`;o.classList.add('on');bar();
+if(k=='live')liveHint((W.live&&W.live.u)||'')}
 let W=null,H=[],HI=0,dirty=false,tm=0;
 function flush(){clearTimeout(tm);if(!W)return;if(J(W)!==H[HI]){H=H.slice(0,HI+1);H.push(J(W));if(H.length>80)H.shift();HI=H.length-1}dirty=J(W)!==J(D);bar()}
 function chg(re){flush();if(re)adm()}
@@ -312,21 +333,22 @@ function bar(){const b=$('#sb');if(!b)return;b.innerHTML=`<span style="font-size
 function undo(){flush();if(HI>0){HI--;W=JSON.parse(H[HI]);dirty=J(W)!==J(D);adm()}}
 function redo(){flush();if(HI<H.length-1){HI++;W=JSON.parse(H[HI]);dirty=J(W)!==J(D);adm()}}
 function disc(){W=clone(D);H=[J(W)];HI=0;dirty=false;A.warn=0;adm();toast('পরিবর্তন বাতিল হয়েছে')}
-function sv(){flush();const old=J(D);D=clone(W);if(!save()){D=JSON.parse(old);toast('❌ সংরক্ষণ ব্যর্থ – ব্রাউজার স্টোরেজ বন্ধ বা পূর্ণ');return}
+function sv(){flush();const oldLive=((D.live&&D.live.u)||'')+'|'+((D.live&&D.live.cap)||'');const old=J(D);D=clone(W);if(!save()){D=JSON.parse(old);toast('❌ সংরক্ষণ ব্যর্থ – ব্রাউজার স্টোরেজ বন্ধ বা পূর্ণ');return}
 try{const b=JSON.parse(localStorage.getItem(K+'_bk')||'[]');b.unshift({t:new Date().toISOString(),d:old});localStorage.setItem(K+'_bk',J(b.slice(0,8)))}catch(e){}
-H=[J(W)];HI=0;dirty=false;A.warn=0;builtKey=null;all();adm();toast('✅ সংরক্ষিত হয়েছে')}
+const newLive=((D.live&&D.live.u)||'')+'|'+((D.live&&D.live.cap)||'');if(oldLive!==newLive)builtKey=null;
+H=[J(W)];HI=0;dirty=false;A.warn=0;all();adm();toast('✅ সংরক্ষিত হয়েছে')}
 function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
 function closeA(){flush();if(dirty&&!A.warn){A.warn=1;adm();return}W=null;dirty=false;A.warn=0;$('#ov').classList.remove('on')}
 function lo(){flush();if(dirty&&!A.warn){A.warn=1;adm();return}W=null;dirty=false;A.warn=0;A.ok=false;$('#ov').classList.remove('on')}
 function bkh(){let b=[];try{b=JSON.parse(localStorage.getItem(K+'_bk')||'[]')}catch(e){}return `<div class="c" style="margin-top:12px"><b>🕘 পূর্বের সংরক্ষিত সংস্করণ</b><div style="margin-top:8px">`+(b.length?b.map((x,i)=>`<div class="pr"><span style="font-size:13px">${new Date(x.t).toLocaleString('bn-BD')}</span><button class="bt s" onclick="rb(${i})">ফিরে যান</button></div>`).join(''):'<small>সংরক্ষণের পর এখানে আগের সংস্করণ জমা হবে</small>')+`</div></div>`}
 function rb(i){let b=[];try{b=JSON.parse(localStorage.getItem(K+'_bk')||'[]')}catch(e){}if(b[i]){W=Object.assign(clone(DEF),JSON.parse(b[i].d));chg(1);toast('ড্রাফটে ফেরানো হয়েছে – সংরক্ষণ চাপুন')}}
-function ob(g,k,v){W[g]=W[g]||{};W[g][k]=v;if(g=='meta'&&(k=='sunrise'||k=='sunset'))W.meta.stamp=today();typ()}
+function ob(g,k,v){W[g]=W[g]||{};W[g][k]=v;if(g=='meta'&&(k=='sunrise'||k=='sunset'))W.meta.stamp=today();if(g=='live')liveHint(v);typ()}
 function ed(k,i,f,v){W[k][i][f]=v;if(k=='namaz')W.meta.stamp=today();typ()}
 function mv(k,i,d){const a=W[k],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];chg(1)}
 function rm(k,i){W[k].splice(i,1);chg(1)}
 function ad(k){const N={profile:{k:'',v:''},edu:{t:''},periods:{s:'08:00',e:'08:40'},routine:{day:'Friday',bn:'শুক্রবার',p:'×|×|×|×|×|×|×'},namaz:{n:'',s:'00:00',e:'00:00'},exams:{d:today(),tm:'13:00',code:'',sub:''},quotes:{ar:'',bn:'',ref:''},links:{i:'🔗',t:'',s:'',u:'https://'},notices:{t:''},loans:{d:today(),desc:'',db:0,cr:0,nt:''}};W[k].push(N[k]);chg(1)}
 function ph(el){const f=el.files&&el.files[0];if(!f)return;toast('ছবি প্রসেস হচ্ছে...');const bad=()=>toast('❌ ছবি পড়া যায়নি – JPG/PNG ছবি বেছে নিন');const r=new FileReader();r.onerror=bad;r.onload=()=>{const im=new Image();im.onerror=bad;im.onload=()=>{try{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=240;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,240,240);W.meta.photo=c.toDataURL('image/jpeg',.82);el.value='';chg(1);toast('ছবি যোগ হয়েছে – সংরক্ষণ চাপুন')}catch(e){bad()}};im.src=r.result};r.readAsDataURL(f)}
-function imp(){try{const j=JSON.parse($('#bk').value);if(!j.meta)throw 0;W=Object.assign(clone(DEF),j);A.msg='✅ ড্রাফটে ইমপোর্ট হয়েছে – সংরক্ষণ চাপুন';chg(1)}catch(e){$('#bm').textContent='কোডটি সঠিক নয়'}}
+function imp(){try{const j=JSON.parse($('#bk').value);if(!j.meta)throw 0;W=Object.assign(clone(DEF),j);if(!W.live)W.live=clone(DEF.live);A.msg='✅ ড্রাফটে ইমপোর্ট হয়েছে – সংরক্ষণ চাপুন';chg(1)}catch(e){$('#bm').textContent='কোডটি সঠিক নয়'}}
 function rs(b){if(b.dataset.s){W=clone(DEF);A.msg='';chg(1)}else{b.dataset.s=1;b.textContent='নিশ্চিত? আবার চাপুন'}}
 all();
 </script>
